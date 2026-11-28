@@ -32,11 +32,12 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	global_position.x += speed * delta * movement_direction
-	
-	if position.x > LEFT_WALL_BOUND_POS:
+	# Tentei fazer com que o boss nao fique tao travado no movimento
+	# Ao chegar em um ponto menor que a borda, ele inverte a posicao
+	if position.x < LEFT_WALL_BOUND_POS:
 		movement_direction *= -1
 		
-	if position.x < RIGHT_WALL_BOUND_POS:
+	if position.x > RIGHT_WALL_BOUND_POS:
 		movement_direction *= -1
 		
 	shooting_points = [shooting_point_1, shooting_point_2, shooting_point_3, shooting_point_4, shooting_point_5]
