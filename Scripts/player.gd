@@ -82,8 +82,3 @@ func stun(duration: float = stun_duration) -> void:
 func _on_stun_timer_timeout() -> void:
 	is_stunned = false
 	sprite_2d.self_modulate = original_color
-
-#debug do stun
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and event.keycode == KEY_T:
-		stun()

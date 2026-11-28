@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cup3mlb8k80hw"]
+
+[ext_resource type="Script" uid="uid://clitu138d58mc" path="res://Scripts/paralyze_beam.gd" id="1_3n54l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hximr"]
+size = Vector2(48, 700)
+
+[node name="ParalyzeBeam" type="Area2D" unique_id=1236902737]
+collision_layer = 8
+script = ExtResource("1_3n54l")
+
+[node name="Visual" type="ColorRect" parent="." unique_id=945429540]
+offset_left = -24.0
+offset_right = 24.0
+offset_bottom = 700.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1987632322]
+position = Vector2(0, 350)
+shape = SubResource("RectangleShape2D_hximr")
+
+[node name="TelegraphTimer" type="Timer" parent="." unique_id=1979658573]
+one_shot = true
+
+[node name="ActiveTimer" type="Timer" parent="." unique_id=663322270]
+one_shot = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="TelegraphTimer" to="." method="_on_telegraph_timer_timeout"]
+[connection signal="timeout" from="ActiveTimer" to="." method="_on_active_timer_timeout"]
