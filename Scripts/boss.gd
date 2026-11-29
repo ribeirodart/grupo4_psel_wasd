@@ -31,6 +31,9 @@ func _ready() -> void:
 	print("BOSS HP: ", str(hp))
 
 func _process(delta: float) -> void:
+	# Apenas pra debugar o stun no boss porque eh mais ligeiro
+	if is_stunned:
+		return
 	global_position.x += speed * delta * movement_direction
 	# Tentei fazer com que o boss nao fique tao travado no movimento
 	# Ao chegar em um ponto menor que a borda, ele inverte a posicao
@@ -44,6 +47,9 @@ func _process(delta: float) -> void:
 
 func _on_shooting_timer_timeout() -> void:
 	shooting_timer.start()
+	# Debug da arma do choque
+	if is_stunned:
+		return
 	var random_point = shooting_points.pick_random()
 	var laser = laser_scene.instantiate()
 	# TODO: consertar posicao e escala do laser
@@ -58,7 +64,11 @@ func _on_shooting_timer_timeout() -> void:
 # No boss, o override gira em torno da barra de vida
 # Metodo herdado da classe base retira personagem e barra de vida da tela
 func die() -> void:
-	stat_bar.queue_free()
+	stat_bar.queue_free() # new aura
+	# Ao morrer, o boss solta o chip do raio
+	if not GameState.has_shock_chip:
+		GameState.has_shock_chip = true
+		print("Chip do Choque obtido!")
 	super() 
 # Metodo herdado da classe base muda barra de vida baseado no dano recebido
 func take_hit(damage: int) -> void:
@@ -67,7 +77,10 @@ func take_hit(damage: int) -> void:
 	print("BOSS HP: ", str(hp))
 
 # Coloca a cena do raio saindo do boss como filho
-func _on_beam_timer_timeout() -> void: #aura
+func _on_beam_timer_timeout() -> void: #ex aura
+	# Debug da arma do choque
+	if is_stunned:
+		return
 	var beam = beam_scene.instantiate() as ParalyzeBeam
 	beam.global_position = shooting_point_3.global_position
 	get_tree().root.get_node("main").add_child(beam)
