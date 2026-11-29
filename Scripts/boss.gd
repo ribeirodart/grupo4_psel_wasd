@@ -1,8 +1,8 @@
 extends Enemy
+class_name Boss # Adiciona pra o segundo boss herdar as caracteristicas desse
 
 @export var speed: float = 200.0
 # o hp e max_hp agora vem da classe base
-
 var movement_direction = 1
 
 const LEFT_WALL_BOUND_POS: float = -230.0
@@ -58,23 +58,6 @@ func _on_shooting_timer_timeout() -> void:
 	# sobreescrever escala do laser
 	laser.scale = Vector2(0.5, 0.5)
 	add_child(laser)
-	
-
-# Novamente: on_area_entered se torna da classe base
-# No boss, o override gira em torno da barra de vida
-# Metodo herdado da classe base retira personagem e barra de vida da tela
-func die() -> void:
-	stat_bar.queue_free() # new aura
-	# Ao morrer, o boss solta o chip do raio
-	if not GameState.has_shock_chip:
-		GameState.has_shock_chip = true
-		print("Chip do Choque obtido!")
-	super() 
-# Metodo herdado da classe base muda barra de vida baseado no dano recebido
-func take_hit(damage: int) -> void:
-	super(damage)
-	stat_bar.update_bar(hp,float(max_hp))
-	print("BOSS HP: ", str(hp))
 
 # Coloca a cena do raio saindo do boss como filho
 func _on_beam_timer_timeout() -> void: #ex aura
@@ -84,3 +67,23 @@ func _on_beam_timer_timeout() -> void: #ex aura
 	var beam = beam_scene.instantiate() as ParalyzeBeam
 	beam.global_position = shooting_point_3.global_position
 	get_tree().root.get_node("main").add_child(beam)
+
+# Novamente: on_area_entered se torna da classe base
+# Metodo herdado da classe base muda barra de vida baseado no dano recebido
+func take_hit(damage: int) -> void:
+	super(damage)
+	stat_bar.update_bar(hp,float(max_hp))
+	print("BOSS HP: ", str(hp))
+# No boss, o override gira em torno da barra de vida
+# Metodo herdado da classe base retira personagem e barra de vida da tela
+func die() -> void:
+	stat_bar.queue_free() # new aura
+	# Ao morrer, o boss solta o seu chip do poder
+	drop_chip()
+	super() 
+
+# Esse metodo sofrerah override nos proximos bosses
+func drop_chip() -> void:
+	if not GameState.has_shock_chip:
+		GameState.has_shock_chip = true
+		print ("Você obteve o Chip do Choque!")

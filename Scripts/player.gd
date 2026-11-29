@@ -39,7 +39,12 @@ func _ready() -> void:
 	end_bound = (camera_position.x + rect.size.x) / 2
 	original_color = sprite_2d.self_modulate # Le a cor original do player para mudar depois do stun
 	start_invencible()
-	
+	add_to_group("player") # Isso ajuda o boss a mirar no player muahahaha
+
+# Funcao auxiliar pra bloquear o tiro
+func can_act() -> bool:
+	return not is_stunned and not is_dead
+
 func start_invencible() -> void:
 	# Aqui colocamos um efeito orochinho, adaptado do paralyzbeam, para indicar
 	# que o player esta invencivel 
@@ -48,7 +53,7 @@ func start_invencible() -> void:
 	blink.tween_property(sprite_2d,"modulate:a", 0.2, 0.1)
 	blink.tween_property(sprite_2d,"modulate:a", 1.0, 0.1)
 	get_tree().create_timer(spawn_invencible_time).timeout.connect(_on_invencible_ended)
-	
+
 func _on_invencible_ended() -> void:
 	is_invencible = false
 	
@@ -107,6 +112,5 @@ func _on_stun_timer_timeout() -> void:
 	is_stunned = false
 	sprite_2d.self_modulate = original_color
 
-func can_act() -> bool:
-	return not is_stunned and not is_dead
+
 	
