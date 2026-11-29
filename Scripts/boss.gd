@@ -1,8 +1,7 @@
-extends Area2D
+extends Enemy
 
 @export var speed: float = 200.0
-@export var hp: int = 100
-const MAX_HP: float = 100.0
+# o hp e max_hp agora vem da classe base
 
 var movement_direction = 1
 
@@ -28,6 +27,7 @@ var beam_scene = preload("res://Scenes/paralyze_beam.tscn")
 
 
 func _ready() -> void:
+	super()
 	print("BOSS HP: ", str(hp))
 
 func _process(delta: float) -> void:
@@ -54,15 +54,17 @@ func _on_shooting_timer_timeout() -> void:
 	add_child(laser)
 	
 
-func _on_area_entered(area: Area2D) -> void:
-	if area is Laser:
-		stat_bar.update_bar(hp - 20, MAX_HP)
-		area.queue_free()
-		print("BOSS HP: ", str(hp))
-		hp -= 20
-		if hp == 0:
-			queue_free()
-			stat_bar.queue_free()
+# Novamente: on_area_entered se torna da classe base
+# No boss, o override gira em torno da barra de vida
+# Metodo herdado da classe base retira personagem e barra de vida da tela
+func die() -> void:
+	stat_bar.queue_free()
+	super() 
+# Metodo herdado da classe base muda barra de vida baseado no dano recebido
+func take_hit(damage: int) -> void:
+	super(damage)
+	stat_bar.update_bar(hp,float(max_hp))
+	print("BOSS HP: ", str(hp))
 
 # Coloca a cena do raio saindo do boss como filho
 func _on_beam_timer_timeout() -> void: #aura
