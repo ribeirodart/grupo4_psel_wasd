@@ -12,6 +12,7 @@ var direction: Vector2 = Vector2.ZERO
 
 @export var stun_duration: float = 2.2 # Duracao base do stun
 var is_stunned: bool = false
+var is_dead: bool = false # Para impedir que o player atire enquanto morre
 @onready var stun_timer: Timer = $StunTimer
 @onready var sprite_2d: Sprite2D = $Sprite2D
 var original_color: Color
@@ -59,6 +60,9 @@ func _process(delta: float) -> void:
 	position.x += delta_movement
 	
 func on_player_destroyed():
+	if is_dead: # Verifica se o player morreu para nao morrer de novo na animacao de destroy
+		return
+	is_dead = true
 	speed = 0
 	animation_player.play("destroy")
 
@@ -82,3 +86,7 @@ func stun(duration: float = stun_duration) -> void:
 func _on_stun_timer_timeout() -> void:
 	is_stunned = false
 	sprite_2d.self_modulate = original_color
+
+func can_act() -> bool:
+	return not is_stunned and not is_dead
+	
