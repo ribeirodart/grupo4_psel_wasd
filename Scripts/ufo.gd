@@ -1,4 +1,4 @@
-extends Area2D
+extends Enemy
 
 class_name Ufo
 
@@ -10,27 +10,26 @@ var explosion_texture = preload("res://Assets/Ufo/Ufo-explosion.png")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	super()
+	add_to_group("ufos") 	
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	position.x -= delta * speed
-
 
 # remover o ufo da tela quando ele sair da tela
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 	queue_free()
 
-
-func _on_area_entered(area: Area2D) -> void:
-	if area is Laser:
-		shooting_point.queue_free()
-		speed = 0
-		sprite_2d.texture = explosion_texture
-		# aguardar 1,5 segundos antes de remover o ufo da arvore
-		await get_tree().create_timer(1.5).timeout
-		queue_free()
+# Substituindo o _on_area_entered por um metodo da classe base
+# Ele traz o metodo die agora pondo a animacao de explosao do ufo
+# e fazendo ele morrer de vez. Como a fase é rapida, pensei nao haver
+# necessidade dele renascer
+func die() -> void:
+	shooting_point.queue_free()
+	speed = 0
+	sprite_2d.texture = explosion_texture
+	await get_tree().create_timer(1.5).timeout
+	queue_free()
 		
 		
 		
