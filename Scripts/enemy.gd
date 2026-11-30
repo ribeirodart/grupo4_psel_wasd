@@ -16,21 +16,25 @@ func die() -> void:
 	queue_free()
 # Prezando pelo clean code, temos aqui o metodo de tomar dano
 func take_hit(damage: int) -> void:
-	if can_take_damage:
-		# Ignora dano extra caso o inimigo ja tenha morrido
-		if hp <= 0:
-			return
-		# O metodo em si, com uma vida normal, desconta o dano do tiro do hp
-		hp -= damage
-		# Se a vida chega a zero ou menos que isso, o personagem morre
-		if hp <= 0:
-			die()
+	if not can_take_damage:
+		return
+	
+	# Ignora dano extra caso o inimigo ja tenha morrido
+	if hp <= 0:
+		return
+	# O metodo em si, com uma vida normal, desconta o dano do tiro do hp
+	hp -= damage
+	# Se a vida chega a zero ou menos que isso, o personagem morre
+	if hp <= 0:
+		die()
 
 func _on_area_entered(area: Area2D) -> void:
-	if can_take_damage:
-		if area is Laser:
-			area.queue_free()
-			take_hit(area.damage)
+	if not can_take_damage:
+		return
+	
+	if area is Laser:
+		area.queue_free()
+		take_hit(area.damage)
 			
 
 		
