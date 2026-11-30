@@ -1,4 +1,4 @@
-extends Area2D
+extends Enemy
 
 class_name Invader
 
@@ -10,17 +10,19 @@ signal invader_destroyed(points: int)
 var config: Resource
 
 func _ready() -> void:
+	super() # Serve pra puxar os atributos da classe base e nao apenas os ja existentes
 	sprite_2d.texture = config.sprite
 	animation_player.play(config.animation_name)
 
-# verificar colisoes com o laser
-func _on_area_entered(area: Area2D) -> void:
-	if area is Laser:
-		animation_player.play("destroy")
-		area.queue_free()
+# O _on_area_entered agora vem da classe base
 
+# Toca a animacao de destruir quando hp <= 0 e ativa o metodo seguinte
+func die () -> void:
+	animation_player.play("destroy")
+	
 # remover o alien do jogo depois de tocar a animacao de destruir
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "destroy":
 		invader_destroyed.emit(config.points)
 		queue_free()
+		

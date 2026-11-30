@@ -10,9 +10,17 @@ var direction: Vector2 = Vector2.ZERO
 @onready var collision_rect: CollisionShape2D = $CollisionShape2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
+@export var stun_duration: float = 2.2 # Duracao base do stun
+var is_stunned: bool = false
+var is_dead: bool = false # Para impedir que o player atire enquanto morre
+@onready var stun_timer: Timer = $StunTimer
+@onready var sprite_2d: Sprite2D = $Sprite2D
+var original_color: Color
+
 var bounding_size_x
 var start_bound
 var end_bound
+# var stunTime:=0.0
 
 func _ready() -> void:
 	# obter o tamanho horizontal da collision shape
@@ -24,11 +32,15 @@ func _ready() -> void:
 	var camera_position = camera.position
 	start_bound = (camera_position.x - rect.size.x) / 2
 	end_bound = (camera_position.x + rect.size.x) / 2
-	
+	original_color = sprite_2d.self_modulate # Le a cor original do player para mudar depois do stun
 
 func _process(delta: float) -> void:
+	# Pro player nao se mover durante o stun, o if checa se o efeito eh true
+	# e libera os controles apos o timeout 
+	if is_stunned:
+		return
 	var input = Input.get_axis("move_left", "move_right")
-	
+
 	if input > 0:
 		direction = Vector2.RIGHT
 	elif input < 0:
@@ -48,13 +60,33 @@ func _process(delta: float) -> void:
 	position.x += delta_movement
 	
 func on_player_destroyed():
+	if is_dead: # Verifica se o player morreu para nao morrer de novo na animacao de destroy
+		return
+	is_dead = true
 	speed = 0
 	animation_player.play("destroy")
-	
-
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "destroy":
 		await get_tree().create_timer(1).timeout
 		player_destroyed.emit()
 		queue_free()
+
+# Paralisa o player pelo tempo colocado na variavel 
+# e muda a sua cor. O if verifica se estah stunnado
+# pra impedir que outro raio resete o stun
+func stun(duration: float = stun_duration) -> void:
+	if is_stunned:
+		return
+	is_stunned = true
+	sprite_2d.self_modulate = Color(0.769, 0.82, 0.0, 1.0)
+	stun_timer.start(duration)
+	
+# Quando o stun acaba, is_stunned = false e o player volta a cor original 
+func _on_stun_timer_timeout() -> void:
+	is_stunned = false
+	sprite_2d.self_modulate = original_color
+
+func can_act() -> bool:
+	return not is_stunned and not is_dead
+	

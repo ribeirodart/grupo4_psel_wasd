@@ -8,8 +8,10 @@ var can_player_shoot: bool = true
 
 # processa input do jogador
 func _input(_event: InputEvent) -> void:
-	if Input.is_action_just_pressed("shoot") and can_player_shoot:
+	# Adicionei um get_parent que verifica se player nao estah stunnado e se nao estah morto (fix), funcao can_act, antes de deixar atirar
+	if Input.is_action_just_pressed("shoot") and can_player_shoot and (get_parent() as Player).can_act():
 		can_player_shoot = false
+		
 		# instanciar o laser
 		var laser = laser_scene.instantiate() as Laser
 		# setar a posicao inicial do laser

@@ -1,8 +1,7 @@
-extends Area2D
+extends Enemy
 
 @export var speed: float = 200.0
-@export var hp: int = 100
-const MAX_HP: float = 100.0
+# o hp e max_hp agora vem da classe base
 
 var movement_direction = 1
 
@@ -11,29 +10,34 @@ const RIGHT_WALL_BOUND_POS: float = 230.0
 
 @onready var shooting_timer: Timer = %ShootingTimer
 @onready var laser_scene = preload("res://Scenes/invader_shot.tscn")
+@onready var beam_timer: Timer = %BeamTimer
 
-# pontos de tiro onde o tiro do boss pode sair
+# pontos de tiro onde o tiro do boss pode sair & onde sai o raio do stun
 @onready var shooting_point_1: Node2D = %ShootingPoint1
 @onready var shooting_point_2: Node2D = %ShootingPoint2
 @onready var shooting_point_3: Node2D = %ShootingPoint3
 @onready var shooting_point_4: Node2D = %ShootingPoint4
 @onready var shooting_point_5: Node2D = %ShootingPoint5
+var beam_scene = preload("res://Scenes/paralyze_beam.tscn")
 
 @onready var shooting_points: Array[Node2D]
 
 @onready var stat_bar: StatBar = %StatBar
 
 
+
 func _ready() -> void:
+	super()
 	print("BOSS HP: ", str(hp))
 
 func _process(delta: float) -> void:
 	global_position.x += speed * delta * movement_direction
-	
-	if position.x > LEFT_WALL_BOUND_POS:
+	# Tentei fazer com que o boss nao fique tao travado no movimento
+	# Ao chegar em um ponto menor que a borda, ele inverte a posicao
+	if position.x < LEFT_WALL_BOUND_POS:
 		movement_direction *= -1
 		
-	if position.x < RIGHT_WALL_BOUND_POS:
+	if position.x > RIGHT_WALL_BOUND_POS:
 		movement_direction *= -1
 		
 	shooting_points = [shooting_point_1, shooting_point_2, shooting_point_3, shooting_point_4, shooting_point_5]
@@ -50,12 +54,20 @@ func _on_shooting_timer_timeout() -> void:
 	add_child(laser)
 	
 
-func _on_area_entered(area: Area2D) -> void:
-	if area is Laser:
-		stat_bar.update_bar(hp - 20, MAX_HP)
-		area.queue_free()
-		print("BOSS HP: ", str(hp))
-		hp -= 20
-		if hp == 0:
-			queue_free()
-			stat_bar.queue_free()
+# Novamente: on_area_entered se torna da classe base
+# No boss, o override gira em torno da barra de vida
+# Metodo herdado da classe base retira personagem e barra de vida da tela
+func die() -> void:
+	stat_bar.queue_free()
+	super() 
+# Metodo herdado da classe base muda barra de vida baseado no dano recebido
+func take_hit(damage: int) -> void:
+	super(damage)
+	stat_bar.update_bar(hp,float(max_hp))
+	print("BOSS HP: ", str(hp))
+
+# Coloca a cena do raio saindo do boss como filho
+func _on_beam_timer_timeout() -> void: #aura
+	var beam = beam_scene.instantiate() as ParalyzeBeam
+	beam.global_position = shooting_point_3.global_position
+	get_tree().root.get_node("main").add_child(beam)

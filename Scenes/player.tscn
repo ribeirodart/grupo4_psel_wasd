@@ -68,4 +68,8 @@ laser_scene = ExtResource("4_fkybt")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1097054405]
 libraries/ = SubResource("AnimationLibrary_pu2lt")
 
+[node name="StunTimer" type="Timer" parent="." unique_id=119568380]
+one_shot = true
+
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="timeout" from="StunTimer" to="." method="_on_stun_timer_timeout"]
