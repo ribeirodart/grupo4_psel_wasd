@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://q28i0gpqjemm"]
+
+[ext_resource type="Script" uid="uid://cwxyselk1nm4e" path="res://Scripts/bomb.gd" id="1_kdyat"]
+[ext_resource type="Texture2D" uid="uid://cufpp4xisdu6m" path="res://Assets/Weapons/bomba.png" id="2_kdyat"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nlv1t"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hximr"]
+radius = 70.0
+
+[node name="Bomb" type="Area2D" unique_id=180745729]
+collision_layer = 8
+collision_mask = 3
+script = ExtResource("1_kdyat")
+hover_time = 0.3
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=105766243]
+scale = Vector2(4, 4)
+texture = ExtResource("2_kdyat")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1730315469]
+shape = SubResource("CircleShape2D_nlv1t")
+
+[node name="ExplosionArea" type="Area2D" parent="." unique_id=1271645661]
+collision_layer = 0
+collision_mask = 133
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosionArea" unique_id=2053477923]
+shape = SubResource("CircleShape2D_hximr")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1872579681]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
