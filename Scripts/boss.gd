@@ -37,11 +37,12 @@ func _ready() -> void:
 	print("BOSS HP: ", str(hp))
 	pode_atirar = false
 	pode_mover = false
+	
 	# escutar o sinal 'game_won' pra saber se ja pode aparecer
 	var invader_spawner: InvaderSpawner = %InvaderSpawner
 	invader_spawner.game_won.connect(posicionar_boss)
-	
 	shooting_points = [shooting_point_1, shooting_point_2, shooting_point_3, shooting_point_4, shooting_point_5]
+	can_take_damage = false
 
 func _process(delta: float) -> void:
 	if not pode_mover:
@@ -74,6 +75,7 @@ func posicionar_boss() -> void:
 	pode_mover = true
 	pode_atirar = true
 	shooting_timer.start()
+	can_take_damage = true
 	
 
 # Novamente: on_area_entered se torna da classe base

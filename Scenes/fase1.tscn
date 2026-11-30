@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://erxe58407don"]
+[gd_scene format=3 uid="uid://btbqje7r1ro1l"]
 
 [ext_resource type="PackedScene" uid="uid://cv7b8ebbp10qx" path="res://Scenes/player.tscn" id="1_tfd7o"]
 [ext_resource type="PackedScene" uid="uid://c5hrjgh7vdwy4" path="res://Scenes/bullet_catcher.tscn" id="2_p54ds"]
@@ -76,6 +76,7 @@ offset_bottom = -299.0
 
 [node name="Boss" parent="." unique_id=871421683 instance=ExtResource("14_2qyd1")]
 position = Vector2(0, -469)
+max_hp = 300
 
 [connection signal="area_entered" from="Walls/RightWall" to="InvaderSpawner" method="_on_right_wall_area_entered"]
 [connection signal="area_entered" from="Walls/LeftWall" to="InvaderSpawner" method="_on_left_wall_area_entered"]

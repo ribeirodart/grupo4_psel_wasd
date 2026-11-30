@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b4dmxgc33a4uu"]
+
+[ext_resource type="PackedScene" uid="uid://crkfbg73o5gwg" path="res://Scenes/boss.tscn" id="1_grha5"]
+[ext_resource type="Script" path="res://Scripts/boss_2.gd" id="2_04q3p"]
+
+[node name="Boss" unique_id=871421683 instance=ExtResource("1_grha5")]
+script = ExtResource("2_04q3p")
+max_hp = 300
