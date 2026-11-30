@@ -7,8 +7,8 @@ signal game_won
 signal game_lost
 
 # informacoes do spawner
-const ROWS: int = 5
-const COLUMNS: int = 11
+const ROWS: int = 1
+const COLUMNS: int = 1
 const HORIZONTAL_SPACING: int = 32
 const VERTICAL_SPACING: int = 32
 const INVADER_HEIGHT: int = 24
