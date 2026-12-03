@@ -1,6 +1,10 @@
 extends Node2D
 
 @export var health_bar: StatBar
+
+# TODO: vem de um sistema de atributos que ainda nao existe no jogo.
+# Por enquanto o componente nao eh usado por nenhuma cena (o boss usa o StatBar direto)
+var attributes
  
 func _ready():
 	if get_parent():

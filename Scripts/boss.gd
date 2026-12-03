@@ -37,15 +37,20 @@ func _ready() -> void:
 	print("BOSS HP: ", str(hp))
 	pode_atirar = false
 	pode_mover = false
-	
-	# escutar o sinal 'game_won' pra saber se ja pode aparecer
-	var invader_spawner: InvaderSpawner = %InvaderSpawner
-	invader_spawner.game_won.connect(posicionar_boss)
 	shooting_points = [shooting_point_1, shooting_point_2, shooting_point_3, shooting_point_4, shooting_point_5]
 	can_take_damage = false
 
+	# se a cena tiver o InvaderSpawner, o boss espera o sinal 'game_won' pra aparecer
+	# nas cenas so de boss (sem spawner) ele ja comeca a luta na hora
+	var invader_spawner: InvaderSpawner = get_node_or_null("%InvaderSpawner")
+	if invader_spawner:
+		invader_spawner.game_won.connect(posicionar_boss)
+	else:
+		iniciar_luta()
+
 func _process(delta: float) -> void:
-	if not pode_mover:
+	# O boss nao se move enquanto entra na tela nem enquanto estah stunnado
+	if not pode_mover or is_stunned:
 		return
 
 	global_position.x += speed * delta * movement_direction
@@ -56,6 +61,9 @@ func _process(delta: float) -> void:
 func _on_shooting_timer_timeout() -> void:
 	if pode_atirar:
 		shooting_timer.start()
+		# Stunnado: nao atira, mas o timer segue rodando pra ele voltar a atirar depois
+		if is_stunned:
+			return
 		var random_point = shooting_points.pick_random()
 		var laser = laser_scene.instantiate()
 		# TODO: consertar posicao e escala do laser
@@ -71,12 +79,14 @@ func posicionar_boss() -> void:
 		.set_trans(Tween.TRANS_SINE) \
 		.set_ease(Tween.EASE_OUT)
 	await tween.finished
+	iniciar_luta()
 
+# Libera o boss pra lutar: mover, atirar e tomar dano
+func iniciar_luta() -> void:
 	pode_mover = true
 	pode_atirar = true
 	shooting_timer.start()
 	can_take_damage = true
-	
 
 # Novamente: on_area_entered se torna da classe base
 # Metodo herdado da classe base muda barra de vida baseado no dano recebido
@@ -90,11 +100,18 @@ func die() -> void:
 	stat_bar.queue_free() # new aura
 	# Ao morrer, o boss solta o seu chip do poder
 	drop_chip()
-	super() 
+	super()
+
+# Esse metodo sofrerah override nos proximos bosses
+func drop_chip() -> void:
+	if not GameState.has_shock_chip:
+		GameState.has_shock_chip = true
+		print ("Você obteve o Chip do Choque!")
 
 # Coloca a cena do raio saindo do boss como filho
 func _on_beam_timer_timeout() -> void: #aura
-	if pode_atirar:
+	# Stunnado ou ainda entrando na tela: nao solta o raio
+	if pode_atirar and not is_stunned:
 		var beam = beam_scene.instantiate() as ParalyzeBeam
 		beam.global_position = shooting_point_3.global_position
 		get_tree().root.get_node("main").add_child(beam)

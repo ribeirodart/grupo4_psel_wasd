@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="SpaceInvaders"
-run/main_scene="uid://erxe58407don"
+run/main_scene="uid://d02b18c54gtf7"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameState="*res://Scripts/game_state.gd"
 
 [display]
 
