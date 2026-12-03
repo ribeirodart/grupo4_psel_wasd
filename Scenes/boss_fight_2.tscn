@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://ba7n5jlw1ohyw"]
+[gd_scene format=3 uid="uid://dugkfvcd74qg"]
 
-[ext_resource type="PackedScene" uid="uid://b4dmxgc33a4uu" path="res://Scenes/boss_2.tscn" id="1_70tma"]
+[ext_resource type="PackedScene" uid="uid://ci40muf884rcj" path="res://Scenes/boss_2.tscn" id="1_70tma"]
 [ext_resource type="PackedScene" uid="uid://cv7b8ebbp10qx" path="res://Scenes/player.tscn" id="2_b8cf4"]
 [ext_resource type="PackedScene" uid="uid://c5hrjgh7vdwy4" path="res://Scenes/bullet_catcher.tscn" id="3_g61jn"]
 [ext_resource type="PackedScene" uid="uid://b3eg403qloh6s" path="res://Scenes/stat_bar.tscn" id="4_qby6r"]
@@ -8,6 +8,7 @@
 [node name="main" type="Node2D" unique_id=2069244548]
 
 [node name="Boss" parent="." unique_id=871421683 instance=ExtResource("1_70tma")]
+max_hp = 300
 
 [node name="Player" parent="." unique_id=1476773010 instance=ExtResource("2_b8cf4")]
 position = Vector2(0, 302)

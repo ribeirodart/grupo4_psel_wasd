@@ -3,6 +3,9 @@ extends Area2D
 class_name Enemy
 
 @export var max_hp: int = 1
+@export var stun_immunity_time: float = 1.5
+@onready var stun_sprite: CanvasItem = get_node_or_null("Sprite2D")
+
 var hp: int
 # determina se o inimigo pode sofrer dano (por exemplo, quando estiver descendo pra tela)
 var can_take_damage: bool
@@ -38,3 +41,19 @@ func _on_area_entered(area: Area2D) -> void:
 			
 
 		
+func _on_stun_immunity_ended() -> void:
+	# Remove a imunidade ao raio
+	is_stun_immune = false
+
+func _on_stun_ended() -> void:
+	# Remove o stun e da imunidade ao inimigo
+	is_stunned = false
+	if stun_sprite:
+		# Adicionei um efeito orochinho pra indicar que o inimigo ta
+		# imune a paralisia
+		var blink = create_tween().set_loops(max(1, int(stun_immunity_time/0.2)))
+		blink.tween_property(stun_sprite,"modulate:a", 0.2, 0.1)
+		blink.tween_property(stun_sprite,"modulate:a", 1.0, 0.1)
+		stun_sprite.modulate = Color.WHITE
+	is_stun_immune = true 
+	get_tree().create_timer(stun_immunity_time).timeout.connect(_on_stun_immunity_ended)

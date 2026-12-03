@@ -1,8 +1,8 @@
 extends Enemy
+class_name Boss # Adiciona pra o segundo boss herdar as caracteristicas desse
 
 @export var speed: float = 200.0
 # o hp e max_hp agora vem da classe base
-
 var movement_direction = 1
 
 const LEFT_WALL_BOUND_POS: float = -230.0
@@ -79,16 +79,18 @@ func posicionar_boss() -> void:
 	
 
 # Novamente: on_area_entered se torna da classe base
-# No boss, o override gira em torno da barra de vida
-# Metodo herdado da classe base retira personagem e barra de vida da tela
-func die() -> void:
-	stat_bar.queue_free()
-	super() 
 # Metodo herdado da classe base muda barra de vida baseado no dano recebido
 func take_hit(damage: int) -> void:
 	super(damage)
 	stat_bar.update_bar(hp,float(max_hp))
 	print("BOSS HP: ", str(hp))
+# No boss, o override gira em torno da barra de vida
+# Metodo herdado da classe base retira personagem e barra de vida da tela
+func die() -> void:
+	stat_bar.queue_free() # new aura
+	# Ao morrer, o boss solta o seu chip do poder
+	drop_chip()
+	super() 
 
 # Coloca a cena do raio saindo do boss como filho
 func _on_beam_timer_timeout() -> void: #aura
