@@ -4,6 +4,11 @@ class_name Player
 
 signal player_destroyed
 
+# Fix: ao jogar, e perder, notei que o player morria pq os invaders ainda atiravam
+# entao deixei ele invencivel ao renascer
+@export var spawn_invencible_time: float = 2.0
+var is_invencible: bool = false
+
 @export var speed: float = 400.0
 var direction: Vector2 = Vector2.ZERO
 
@@ -33,7 +38,25 @@ func _ready() -> void:
 	start_bound = (camera_position.x - rect.size.x) / 2
 	end_bound = (camera_position.x + rect.size.x) / 2
 	original_color = sprite_2d.self_modulate # Le a cor original do player para mudar depois do stun
+	start_invencible()
+	add_to_group("player") # Isso ajuda o boss a mirar no player muahahaha
 
+# Funcao auxiliar pra bloquear o tiro
+func can_act() -> bool:
+	return not is_stunned and not is_dead
+
+func start_invencible() -> void:
+	# Aqui colocamos um efeito orochinho, adaptado do paralyzbeam, para indicar
+	# que o player esta invencivel 
+	is_invencible = true
+	var blink = create_tween().set_loops(max(1, int(spawn_invencible_time/0.2)))
+	blink.tween_property(sprite_2d,"modulate:a", 0.2, 0.1)
+	blink.tween_property(sprite_2d,"modulate:a", 1.0, 0.1)
+	get_tree().create_timer(spawn_invencible_time).timeout.connect(_on_invencible_ended)
+
+func _on_invencible_ended() -> void:
+	is_invencible = false
+	
 func _process(delta: float) -> void:
 	# Pro player nao se mover durante o stun, o if checa se o efeito eh true
 	# e libera os controles apos o timeout 
@@ -60,7 +83,9 @@ func _process(delta: float) -> void:
 	position.x += delta_movement
 	
 func on_player_destroyed():
-	if is_dead: # Verifica se o player morreu para nao morrer de novo na animacao de destroy
+	# Verifica se o player morreu ou estah invencivel para nao morrer de novo
+	# na animacao de destroy
+	if is_dead or is_invencible: 
 		return
 	is_dead = true
 	speed = 0
@@ -76,7 +101,7 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 # e muda a sua cor. O if verifica se estah stunnado
 # pra impedir que outro raio resete o stun
 func stun(duration: float = stun_duration) -> void:
-	if is_stunned:
+	if is_stunned: 
 		return
 	is_stunned = true
 	sprite_2d.self_modulate = Color(0.769, 0.82, 0.0, 1.0)
@@ -87,6 +112,5 @@ func _on_stun_timer_timeout() -> void:
 	is_stunned = false
 	sprite_2d.self_modulate = original_color
 
-func can_act() -> bool:
-	return not is_stunned and not is_dead
+
 	

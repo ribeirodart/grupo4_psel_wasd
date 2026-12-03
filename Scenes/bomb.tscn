@@ -1,6 +1,7 @@
-[gd_scene format=3 uid="uid://bdi5kthoxegpt"]
+[gd_scene format=3 uid="uid://q28i0gpqjemm"]
 
-[ext_resource type="Script" path="res://Scripts/bomb.gd" id="1_kdyat"]
+[ext_resource type="Script" uid="uid://cwxyselk1nm4e" path="res://Scripts/bomb.gd" id="1_kdyat"]
+[ext_resource type="Texture2D" uid="uid://cufpp4xisdu6m" path="res://Assets/Weapons/bomba.png" id="2_kdyat"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nlv1t"]
 radius = 20.0
@@ -16,6 +17,7 @@ hover_time = 0.3
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=105766243]
 scale = Vector2(4, 4)
+texture = ExtResource("2_kdyat")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1730315469]
 shape = SubResource("CircleShape2D_nlv1t")

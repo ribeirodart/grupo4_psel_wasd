@@ -1,11 +1,11 @@
 extends Enemy
+class_name Boss # Adiciona pra o segundo boss herdar as caracteristicas desse
 
 signal boss_defeated
 signal lost_to_boss
 
 @export var speed: float = 200.0
 # o hp e max_hp agora vem da classe base
-
 var movement_direction = 1
 
 const LEFT_WALL_BOUND_POS: float = -230.0
@@ -96,6 +96,13 @@ func take_hit(damage: int) -> void:
 	super(damage)
 	stat_bar.update_bar(hp,float(max_hp))
 	print("BOSS HP: ", str(hp))
+# No boss, o override gira em torno da barra de vida
+# Metodo herdado da classe base retira personagem e barra de vida da tela
+func die() -> void:
+	stat_bar.queue_free() # new aura
+	# Ao morrer, o boss solta o seu chip do poder
+	drop_chip()
+	super() 
 
 # Coloca a cena do raio saindo do boss como filho
 func _on_beam_timer_timeout() -> void: #aura
