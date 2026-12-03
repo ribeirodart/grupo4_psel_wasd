@@ -7,25 +7,21 @@ class_name Enemy
 @onready var stun_sprite: CanvasItem = get_node_or_null("Sprite2D")
 
 var hp: int
-var is_stunned: bool = false
-var is_stun_immune: bool = false
-
+# determina se o inimigo pode sofrer dano (por exemplo, quando estiver descendo pra tela)
+var can_take_damage: bool
 
 func _ready() -> void:
 	hp = max_hp
-# Depois de larpar o clean code, ca estou eu pra me redimir
-func _on_area_entered(area: Area2D) -> void:
-	if area is Laser:
-		var shock: bool = area.is_shock
-		var shock_time: float = area.shock_stun_time
-		area.queue_free()
-		take_hit(area.damage)
-		# Se houver shock no laser, o inimigo eh stunnado
-		if shock:
-			stun(shock_time)
-			
+	can_take_damage = true
+	
+# Remove o personagem da cena
+func die() -> void:
+	queue_free()
 # Prezando pelo clean code, temos aqui o metodo de tomar dano
 func take_hit(damage: int) -> void:
+	if not can_take_damage:
+		return
+	
 	# Ignora dano extra caso o inimigo ja tenha morrido
 	if hp <= 0:
 		return
@@ -34,21 +30,16 @@ func take_hit(damage: int) -> void:
 	# Se a vida chega a zero ou menos que isso, o personagem morre
 	if hp <= 0:
 		die()
-		
-# Remove o personagem da cena
-func die() -> void:
-	queue_free()
-	
-func stun(duration: float) -> void:
-	# Garante que o efeito nao se duplique caso o inimigo tenha morrido ou ja esteja stunnado
-	if is_stunned or is_stun_immune or hp <= 0:
+
+func _on_area_entered(area: Area2D) -> void:
+	if not can_take_damage:
 		return
-	# Ao ser pego, o inimigo fica stunnado e muda de cor
-	is_stunned = true
-	if stun_sprite:
-		stun_sprite.modulate = Color(0.769, 0.82, 0.0, 1.0)
-		# Inicia a contagem do stun
-	get_tree().create_timer(duration).timeout.connect(_on_stun_ended)
+	
+	if area is Laser:
+		area.queue_free()
+		take_hit(area.damage)
+			
+
 		
 func _on_stun_immunity_ended() -> void:
 	# Remove a imunidade ao raio
