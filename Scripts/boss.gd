@@ -22,51 +22,61 @@ var beam_scene = preload("res://Scenes/paralyze_beam.tscn")
 
 @onready var shooting_points: Array[Node2D]
 
+# barra de vida do boss
 @onready var stat_bar: StatBar = %StatBar
 
+# controla se o boss pode atirar
+var pode_atirar: bool
+var pode_mover: bool
 
+const POSICAO_Y_FINAL: float = -128.0
+const TEMPO_ENTRADA: float = 3.0
 
 func _ready() -> void:
 	super()
 	print("BOSS HP: ", str(hp))
+	pode_atirar = false
+	pode_mover = false
+	
+	# escutar o sinal 'game_won' pra saber se ja pode aparecer
+	var invader_spawner: InvaderSpawner = %InvaderSpawner
+	invader_spawner.game_won.connect(posicionar_boss)
+	shooting_points = [shooting_point_1, shooting_point_2, shooting_point_3, shooting_point_4, shooting_point_5]
+	can_take_damage = false
 
 func _process(delta: float) -> void:
-	# Apenas pra debugar o stun no boss porque eh mais ligeiro
-	if is_stunned:
+	if not pode_mover:
 		return
+
 	global_position.x += speed * delta * movement_direction
-	# Tentei fazer com que o boss nao fique tao travado no movimento
-	# Ao chegar em um ponto menor que a borda, ele inverte a posicao
-	if position.x < LEFT_WALL_BOUND_POS:
+
+	if position.x < LEFT_WALL_BOUND_POS or position.x > RIGHT_WALL_BOUND_POS:
 		movement_direction *= -1
-		
-	if position.x > RIGHT_WALL_BOUND_POS:
-		movement_direction *= -1
-		
-	shooting_points = [shooting_point_1, shooting_point_2, shooting_point_3, shooting_point_4, shooting_point_5]
 
 func _on_shooting_timer_timeout() -> void:
-	shooting_timer.start()
-	# Debug da arma do choque
-	if is_stunned:
-		return
-	var random_point = shooting_points.pick_random()
-	var laser = laser_scene.instantiate()
-	# TODO: consertar posicao e escala do laser
-	# laser.top_level = true
-	laser.position = random_point.position
-	# sobreescrever escala do laser
-	laser.scale = Vector2(0.5, 0.5)
-	add_child(laser)
+	if pode_atirar:
+		shooting_timer.start()
+		var random_point = shooting_points.pick_random()
+		var laser = laser_scene.instantiate()
+		# TODO: consertar posicao e escala do laser
+		# laser.top_level = true
+		laser.position = random_point.position
+		# sobreescrever escala do laser
+		laser.scale = Vector2(0.5, 0.5)
+		add_child(laser)
 
-# Coloca a cena do raio saindo do boss como filho
-func _on_beam_timer_timeout() -> void: #ex aura
-	# Debug da arma do choque
-	if is_stunned:
-		return
-	var beam = beam_scene.instantiate() as ParalyzeBeam
-	beam.global_position = shooting_point_3.global_position
-	get_tree().root.get_node("main").add_child(beam)
+func posicionar_boss() -> void:
+	var tween := create_tween()
+	tween.tween_property(self, "global_position:y", POSICAO_Y_FINAL, TEMPO_ENTRADA) \
+		.set_trans(Tween.TRANS_SINE) \
+		.set_ease(Tween.EASE_OUT)
+	await tween.finished
+
+	pode_mover = true
+	pode_atirar = true
+	shooting_timer.start()
+	can_take_damage = true
+	
 
 # Novamente: on_area_entered se torna da classe base
 # Metodo herdado da classe base muda barra de vida baseado no dano recebido
@@ -82,8 +92,9 @@ func die() -> void:
 	drop_chip()
 	super() 
 
-# Esse metodo sofrerah override nos proximos bosses
-func drop_chip() -> void:
-	if not GameState.has_shock_chip:
-		GameState.has_shock_chip = true
-		print ("Você obteve o Chip do Choque!")
+# Coloca a cena do raio saindo do boss como filho
+func _on_beam_timer_timeout() -> void: #aura
+	if pode_atirar:
+		var beam = beam_scene.instantiate() as ParalyzeBeam
+		beam.global_position = shooting_point_3.global_position
+		get_tree().root.get_node("main").add_child(beam)
