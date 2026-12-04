@@ -1,11 +1,10 @@
-[gd_resource type="Resource" format=3 uid="uid://ioudamlqwj2s"]
+[gd_resource type="Resource" script_class="InvaderResource" format=3 uid="uid://ioudamlqwj2s"]
 
 [ext_resource type="Script" uid="uid://c110ih2yovvu4" path="res://Resources/invader_config.gd" id="1_a0x5l"]
-[ext_resource type="Texture2D" uid="uid://dy2h5dklc8h7p" path="res://Assets/Invaders/Invader1-1.png" id="2_3lme0"]
+[ext_resource type="Texture2D" uid="uid://c13dqxx3noe5e" path="res://Assets/Invaders/blue_enemy.png" id="2_a0x5l"]
 
 [resource]
 script = ExtResource("1_a0x5l")
-sprite = ExtResource("2_3lme0")
+sprite = ExtResource("2_a0x5l")
 width = 8
-animation_name = "move_1"
 points = 40

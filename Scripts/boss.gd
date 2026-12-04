@@ -1,6 +1,9 @@
 extends Enemy
 class_name Boss # Adiciona pra o segundo boss herdar as caracteristicas desse
 
+signal boss_defeated
+signal lost_to_boss
+
 @export var speed: float = 200.0
 # o hp e max_hp agora vem da classe base
 var movement_direction = 1
@@ -34,6 +37,8 @@ const TEMPO_ENTRADA: float = 3.0
 
 func _ready() -> void:
 	super()
+	# a barra de vida so aparece quando a luta comeca
+	stat_bar.visible = false
 	print("BOSS HP: ", str(hp))
 	pode_atirar = false
 	pode_mover = false
@@ -81,12 +86,13 @@ func posicionar_boss() -> void:
 	await tween.finished
 	iniciar_luta()
 
-# Libera o boss pra lutar: mover, atirar e tomar dano
+# Libera o boss pra lutar: mover, atirar, tomar dano e mostrar a barra de vida
 func iniciar_luta() -> void:
 	pode_mover = true
 	pode_atirar = true
 	shooting_timer.start()
 	can_take_damage = true
+	stat_bar.visible = true
 
 # Novamente: on_area_entered se torna da classe base
 # Metodo herdado da classe base muda barra de vida baseado no dano recebido
@@ -94,13 +100,15 @@ func take_hit(damage: int) -> void:
 	super(damage)
 	stat_bar.update_bar(hp,float(max_hp))
 	print("BOSS HP: ", str(hp))
+
 # No boss, o override gira em torno da barra de vida
 # Metodo herdado da classe base retira personagem e barra de vida da tela
 func die() -> void:
-	stat_bar.queue_free() # new aura
+	stat_bar.queue_free()
 	# Ao morrer, o boss solta o seu chip do poder
 	drop_chip()
 	super()
+	boss_defeated.emit()
 
 # Esse metodo sofrerah override nos proximos bosses
 func drop_chip() -> void:
