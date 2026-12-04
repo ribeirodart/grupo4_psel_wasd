@@ -31,6 +31,7 @@ func _ready() -> void:
 	boss.boss_defeated.connect(on_game_won)
 	game_over_button.pressed.connect(on_restart_button_pressed)
 	life_manager.life_lost.connect(on_life_lost)
+	life_manager.vida_restaurada.connect(on_vida_restaurada)
 	
 	for i in range(life_manager.lives):
 		var life_texture_rect = TextureRect.new()
@@ -79,3 +80,18 @@ func on_life_lost(lives_left: int) -> void:
 		
 		
 	
+
+# refaz os icones de vida e tira o game over caso ele ja tenha aparecido
+func on_vida_restaurada(lives_total: int) -> void:
+	for icone in lives_ui_container.get_children():
+		lives_ui_container.remove_child(icone)
+		icone.queue_free()
+	for i in range(lives_total):
+		var life_texture_rect = TextureRect.new()
+		life_texture_rect.expand_mode = TextureRect.EXPAND_KEEP_SIZE
+		life_texture_rect.custom_minimum_size = Vector2(40, 25)
+		life_texture_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		life_texture_rect.texture = life_texture
+		lives_ui_container.add_child(life_texture_rect)
+	if not venceu:
+		game_over_container.visible = false

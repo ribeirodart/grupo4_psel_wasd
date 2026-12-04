@@ -106,7 +106,7 @@ func _on_shooting_timer_timeout() -> void:
 
 func posicionar_boss() -> void:
 	# novo: arena restaurada na entrada do boss (adiado por causa da fisica)
-	restaurar_bunkers.call_deferred()
+	restaurar_fase.call_deferred()
 	var tween := create_tween()
 	tween.tween_property(self, "global_position:y", POSICAO_Y_FINAL, TEMPO_ENTRADA) \
 		.set_trans(Tween.TRANS_SINE) \
@@ -114,14 +114,20 @@ func posicionar_boss() -> void:
 	await tween.finished
 	iniciar_luta()
 
-# novo: troca cada bunker da cena por um inteiro, no mesmo lugar
-func restaurar_bunkers() -> void:
+# deixa a fase pronta pra boss fight: bunkers inteiros e vida cheia
+func restaurar_fase() -> void:
+	# troca cada bunker da cena por um inteiro, no mesmo lugar
 	for filho in get_parent().get_children():
 		if filho.scene_file_path == bunker_scene.resource_path:
 			var novo = bunker_scene.instantiate()
 			novo.transform = filho.transform
 			filho.add_sibling(novo)
 			filho.queue_free()
+
+	# quem cuida da vida eh o LifeManager, a HUD se atualiza pelo sinal dele
+	var life_manager: LifeManager = get_node_or_null("%LifeManager")
+	if life_manager:
+		life_manager.restaurar_vida()
 
 # Libera o boss pra lutar: mover, atirar, tomar dano e mostrar a barra de vida
 func iniciar_luta() -> void:

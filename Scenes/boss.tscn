@@ -54,7 +54,7 @@ scale = Vector2(0.20000005, 0.6666667)
 
 [node name="BeamTimer" type="Timer" parent="." unique_id=54991232]
 unique_name_in_owner = true
-wait_time = 4.0
+wait_time = 3.5
 autostart = true
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
