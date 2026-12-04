@@ -14,9 +14,16 @@ var life_texture = preload("res://Assets/Player/Player.png")
 
 @onready var game_over_container: CenterContainer = %GameOverContainer
 
+# fix: pra reiniciar do comeco depois de uma vitoria
+var venceu: bool = false
+
 
 func _ready() -> void:
 	points_label.text = "PONTOS: 0"
+	# fix: ao voltar direto no boss, mantem os pontos feitos nos invaders
+	if GameState.reiniciar_no_boss:
+		points_counter.points = GameState.pontos_no_boss
+		points_label.text = "PONTOS: " + str(GameState.pontos_no_boss)
 	points_counter.on_points_increased.connect(points_increased)
 	invader_spawner.game_lost.connect(on_game_lost)
 	# TODO: implementar boss_defeated_player
@@ -40,12 +47,17 @@ func on_game_lost():
 	game_over_container.visible = true
 	
 func on_game_won():
+	venceu = true
 	game_over_label.text = "Você Venceu!"
 	game_over_label.add_theme_color_override("font_color", Color.GREEN)
 	game_over_container.visible = true
 
 
 func on_restart_button_pressed():
+	# fix: game over com todos os invaders mortos = estava no boss, volta direto nele
+	# o reload da cena ja restaura os bunkers e as vidas
+	GameState.reiniciar_no_boss = not venceu and invader_spawner.invader_destroyed_count >= invader_spawner.invader_total_count
+	GameState.pontos_no_boss = points_counter.points
 	get_tree().reload_current_scene()
 	
 func on_life_lost(lives_left: int) -> void:

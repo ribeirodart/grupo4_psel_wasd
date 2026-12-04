@@ -35,6 +35,10 @@ func _ready() -> void:
 	movement_timer.timeout.connect(move_invaders)
 	shot_timer.timeout.connect(on_invader_shot)
 	
+	# fix: reinicio depois de game over no boss nao spawna os invaders de novo
+	if GameState.reiniciar_no_boss:
+		pular_para_boss()
+		return
 	
 	var invader_1_res = preload("res://Resources/invader_1.tres")
 	var invader_2_res = preload("res://Resources/invader_2.tres")
@@ -63,6 +67,15 @@ func _ready() -> void:
 			
 			spawn_invader(invader_config, spawn_position)
 			
+
+# fix: marca a grade como vencida e avisa o boss pra entrar
+func pular_para_boss() -> void:
+	invader_destroyed_count = invader_total_count
+	movement_direction = 0
+	movement_timer.stop()
+	shot_timer.stop()
+	# adiado pra dar tempo do boss e do ufo spawner conectarem no sinal
+	game_won.emit.call_deferred()
 
 # funcao pra spawnar um invader
 func spawn_invader(invader_config, spawn_position: Vector2) -> void: 

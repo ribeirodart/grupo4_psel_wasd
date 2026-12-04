@@ -23,6 +23,8 @@ const RIGHT_WALL_BOUND_POS: float = 465.0
 @onready var shooting_point_4: Node2D = %ShootingPoint4
 @onready var shooting_point_5: Node2D = %ShootingPoint5
 var beam_scene = preload("res://Scenes/paralyze_beam.tscn")
+# novo: usado pra repor os bunkers quando a boss fight comeca
+var bunker_scene: PackedScene = preload("res://Scenes/bunker.tscn")
 
 @onready var shooting_points: Array[Node2D]
 
@@ -103,12 +105,23 @@ func _on_shooting_timer_timeout() -> void:
 		add_child(laser)
 
 func posicionar_boss() -> void:
+	# novo: arena restaurada na entrada do boss (adiado por causa da fisica)
+	restaurar_bunkers.call_deferred()
 	var tween := create_tween()
 	tween.tween_property(self, "global_position:y", POSICAO_Y_FINAL, TEMPO_ENTRADA) \
 		.set_trans(Tween.TRANS_SINE) \
 		.set_ease(Tween.EASE_OUT)
 	await tween.finished
 	iniciar_luta()
+
+# novo: troca cada bunker da cena por um inteiro, no mesmo lugar
+func restaurar_bunkers() -> void:
+	for filho in get_parent().get_children():
+		if filho.scene_file_path == bunker_scene.resource_path:
+			var novo = bunker_scene.instantiate()
+			novo.transform = filho.transform
+			filho.add_sibling(novo)
+			filho.queue_free()
 
 # Libera o boss pra lutar: mover, atirar, tomar dano e mostrar a barra de vida
 func iniciar_luta() -> void:
