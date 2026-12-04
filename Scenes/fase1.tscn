@@ -75,6 +75,8 @@ script = ExtResource("11_808pj")
 [node name="Boss" parent="." unique_id=871421683 instance=ExtResource("14_2qyd1")]
 unique_name_in_owner = true
 position = Vector2(0, -700)
+velocidade_durante_raio = 150.0
+tempo_aviso_raio = 0.35
 max_hp = 300
 
 [node name="StatBar" parent="." unique_id=1876265864 instance=ExtResource("13_p54ds")]

@@ -32,8 +32,19 @@ var beam_scene = preload("res://Scenes/paralyze_beam.tscn")
 # controla se o boss pode atirar
 var pode_atirar: bool
 var pode_mover: bool
+# fix: fica true enquanto o raio paralisante existe na tela
+var soltando_raio: bool = false
+var raio_atual: ParalyzeBeam = null
 
-const POSICAO_Y_FINAL: float = -128.0
+# fix: ajustes do raio no Inspector (o intervalo entre raios eh o wait_time do BeamTimer)
+@export_group("Raio paralisante")
+@export var velocidade_durante_raio: float = 0.0 # px/s, 0 = parado (speed eh a velocidade normal)
+@export var tempo_aviso_raio: float = 0.9 # segundos piscando antes de disparar
+@export var tempo_raio_ativo: float = 0.35 # segundos em que o raio da stun
+@export_group("")
+
+# fix: de -128 pra -61, pra barra de vida nao cobrir o topo do boss
+const POSICAO_Y_FINAL: float = -61.0
 const TEMPO_ENTRADA: float = 3.0
 
 func _ready() -> void:
@@ -60,10 +71,21 @@ func _process(delta: float) -> void:
 	if not pode_mover or is_stunned or is_stun_immune:
 		return
 
-	global_position.x += speed * delta * movement_direction
+	# fix: durante o raio usa a velocidade propria dele
+	var velocidade: float = velocidade_durante_raio if soltando_raio else speed
+	if velocidade == 0.0:
+		return
+
+	global_position.x += velocidade * delta * movement_direction
 
 	if position.x < LEFT_WALL_BOUND_POS or position.x > RIGHT_WALL_BOUND_POS:
 		movement_direction *= -1
+		# fix: nao deixa travar na borda quando a velocidade muda
+		position.x = clamp(position.x, LEFT_WALL_BOUND_POS, RIGHT_WALL_BOUND_POS)
+
+	# fix: se o boss andar durante o raio, o raio acompanha
+	if raio_atual:
+		raio_atual.global_position.x = shooting_point_3.global_position.x
 
 func _on_shooting_timer_timeout() -> void:
 	if pode_atirar:
@@ -124,4 +146,15 @@ func _on_beam_timer_timeout() -> void: #aura
 	if pode_atirar and not is_stunned:
 		var beam = beam_scene.instantiate() as ParalyzeBeam
 		beam.global_position = shooting_point_3.global_position
+		# fix: aplica os tempos do Inspector e marca que o raio esta ativo
+		beam.telegraph_time = tempo_aviso_raio
+		beam.active_time = tempo_raio_ativo
+		soltando_raio = true
+		raio_atual = beam
+		beam.tree_exited.connect(_on_beam_ended)
 		get_tree().root.get_node("main").add_child(beam)
+
+# fix: volta pra velocidade normal quando o raio sai da cena
+func _on_beam_ended() -> void:
+	soltando_raio = false
+	raio_atual = null
