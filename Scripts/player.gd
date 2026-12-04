@@ -9,6 +9,9 @@ signal player_destroyed
 @export var spawn_invencible_time: float = 2.0
 var is_invencible: bool = false
 
+# fix: tempo extra de espera entre a animacao de morte e o respawn (antes era 1s fixo)
+@export var respawn_delay: float = 0.3
+
 @export var speed: float = 400.0
 var direction: Vector2 = Vector2.ZERO
 
@@ -93,7 +96,7 @@ func on_player_destroyed():
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "destroy":
-		await get_tree().create_timer(1).timeout
+		await get_tree().create_timer(respawn_delay).timeout
 		player_destroyed.emit()
 		queue_free()
 

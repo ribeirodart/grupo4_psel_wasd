@@ -53,6 +53,9 @@ func on_life_lost(lives_left: int) -> void:
 		var life_texture_rect = lives_ui_container.get_child(lives_left)
 		life_texture_rect.queue_free()
 	else:
+		# fix: ao zerar as vidas, tira tambem o ultimo icone antes do game over
+		if lives_ui_container.get_child_count() > 0:
+			lives_ui_container.get_child(0).queue_free()
 		on_game_lost()
 		
 		
