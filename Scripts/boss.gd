@@ -8,8 +8,9 @@ signal lost_to_boss
 # o hp e max_hp agora vem da classe base
 var movement_direction = 1
 
-const LEFT_WALL_BOUND_POS: float = -230.0
-const RIGHT_WALL_BOUND_POS: float = 230.0
+# fix: limites ampliados de 230 pra 465, o boss percorre ~80% da tela (1152px de largura)
+const LEFT_WALL_BOUND_POS: float = -465.0
+const RIGHT_WALL_BOUND_POS: float = 465.0
 
 @onready var shooting_timer: Timer = %ShootingTimer
 @onready var laser_scene = preload("res://Scenes/invader_shot.tscn")
@@ -55,7 +56,8 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	# O boss nao se move enquanto entra na tela nem enquanto estah stunnado
-	if not pode_mover or is_stunned:
+	# fix: tambem fica parado enquanto pisca (imunidade pos-stun)
+	if not pode_mover or is_stunned or is_stun_immune:
 		return
 
 	global_position.x += speed * delta * movement_direction
