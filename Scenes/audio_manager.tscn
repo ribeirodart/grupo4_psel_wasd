@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://1rced7f3jxqs"]
+
+[ext_resource type="Script" uid="uid://bs1c2p5ty6l33" path="res://Scripts/audio_manager.gd" id="1_tnn7g"]
+[ext_resource type="AudioStream" uid="uid://dm52gdjbotdin" path="res://Assets/Audio/SFX/boss_choque.wav" id="2_lwpe1"]
+[ext_resource type="AudioStream" uid="uid://b85n1g1v2k7iu" path="res://Assets/Audio/SFX/boss_hit.wav" id="3_jmilc"]
+[ext_resource type="AudioStream" uid="uid://dhvslgjaygyor" path="res://Assets/Audio/SFX/enemy_laser.wav" id="4_5nrbi"]
+[ext_resource type="AudioStream" uid="uid://bbul4t7fo6qlj" path="res://Assets/Audio/SFX/invader_death.wav" id="5_pn88s"]
+[ext_resource type="AudioStream" uid="uid://xiaug3xcet6n" path="res://Assets/Audio/SFX/player_death.wav" id="6_fasow"]
+[ext_resource type="AudioStream" uid="uid://bx7w1hsey2e55" path="res://Assets/Audio/SFX/player_hit.wav" id="7_1bal0"]
+[ext_resource type="AudioStream" uid="uid://cwowg1ow1uqdn" path="res://Assets/Audio/SFX/player_laser.wav" id="8_vhwx7"]
+
+[node name="AudioManager" type="Node" unique_id=1027150971]
+script = ExtResource("1_tnn7g")
+
+[node name="BossChoque" type="AudioStreamPlayer2D" parent="." unique_id=2051995244]
+position = Vector2(354, 143)
+stream = ExtResource("2_lwpe1")
+
+[node name="BossHit" type="AudioStreamPlayer2D" parent="." unique_id=302523066]
+position = Vector2(354, 143)
+stream = ExtResource("3_jmilc")
+
+[node name="EnemyLaser" type="AudioStreamPlayer2D" parent="." unique_id=575187372]
+position = Vector2(354, 143)
+stream = ExtResource("4_5nrbi")
+
+[node name="InvaderDeath" type="AudioStreamPlayer2D" parent="." unique_id=945751565]
+position = Vector2(354, 143)
+stream = ExtResource("5_pn88s")
+
+[node name="PlayerDeath" type="AudioStreamPlayer2D" parent="." unique_id=596945522]
+position = Vector2(354, 143)
+stream = ExtResource("6_fasow")
+
+[node name="PlayerHit" type="AudioStreamPlayer2D" parent="." unique_id=1655002121]
+position = Vector2(354, 143)
+stream = ExtResource("7_1bal0")
+
+[node name="PlayerLaser" type="AudioStreamPlayer2D" parent="." unique_id=406513087]
+position = Vector2(354, 143)
+stream = ExtResource("8_vhwx7")
