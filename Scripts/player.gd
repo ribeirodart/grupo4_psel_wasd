@@ -15,6 +15,9 @@ var is_invencible: bool = false
 @export var speed: float = 400.0
 var direction: Vector2 = Vector2.ZERO
 
+# fix: distancia minima do centro da nave ate a borda (antes 130, agora meia nave)
+@export var margem_lateral: float = 65.0
+
 @onready var collision_rect: CollisionShape2D = $CollisionShape2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
@@ -77,9 +80,10 @@ func _process(delta: float) -> void:
 	var delta_movement = speed * delta * direction.x
 	
 	# se ao aplicar o movimento, a nava sairia do limite da tela, nao faca nada
+	# fix: o limite usa a margem_lateral pra chegar nos invaders dos cantos
 	if (
-		position.x + delta_movement < start_bound + bounding_size_x * transform.get_scale().x ||
-		position.x + delta_movement > end_bound - bounding_size_x * transform.get_scale().x
+		position.x + delta_movement < start_bound + margem_lateral ||
+		position.x + delta_movement > end_bound - margem_lateral
 	):
 		return
 	
