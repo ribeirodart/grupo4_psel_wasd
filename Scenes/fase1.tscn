@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://cebm3hmrnw8mj" path="res://Scenes/ui.tscn" id="12_hw0j0"]
 [ext_resource type="PackedScene" uid="uid://b3eg403qloh6s" path="res://Scenes/stat_bar.tscn" id="13_p54ds"]
 [ext_resource type="PackedScene" uid="uid://crkfbg73o5gwg" path="res://Scenes/boss.tscn" id="14_2qyd1"]
+[ext_resource type="PackedScene" path="res://Scenes/dicas.tscn" id="15_dicas"]
 
 [node name="main" type="Node" unique_id=1865341963]
 
@@ -85,6 +86,8 @@ offset_left = -569.0
 offset_top = -308.0
 offset_right = -569.0
 offset_bottom = -308.0
+
+[node name="Dicas" parent="." instance=ExtResource("15_dicas")]
 
 [connection signal="area_entered" from="Walls/RightWall" to="InvaderSpawner" method="_on_right_wall_area_entered"]
 [connection signal="area_entered" from="Walls/LeftWall" to="InvaderSpawner" method="_on_left_wall_area_entered"]

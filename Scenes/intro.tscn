@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://b72iamhekstn7"]
+
+[ext_resource type="Script" uid="uid://cpl80kfhr6i5b" path="res://Scripts/intro.gd" id="1_intro"]
+[ext_resource type="FontFile" uid="uid://ch103gi2tob72" path="res://Assets/font/andina.ttf" id="2_font"]
+[ext_resource type="Texture2D" uid="uid://c3f6nhklgnaow" path="res://Assets/Intro/img1.png" id="2_iab25"]
+[ext_resource type="Texture2D" uid="uid://d0egpnpn23gtp" path="res://Assets/Intro/img2.png" id="p1q2"]
+[ext_resource type="Texture2D" uid="uid://c8q72kki880vw" path="res://Assets/Intro/img3.png" id="p1q3"]
+[ext_resource type="Texture2D" uid="uid://cnke06gm8xel" path="res://Assets/Intro/img4.png" id="p2q1"]
+[ext_resource type="Texture2D" uid="uid://b1mt5jqfxtgwt" path="res://Assets/Intro/img5.png" id="p2q2"]
+[ext_resource type="Texture2D" uid="uid://dcl1bqbllk26n" path="res://Assets/Intro/img6.png" id="p2q3"]
+[ext_resource type="Texture2D" uid="uid://cqnmlp1756cti" path="res://Assets/Intro/img7.png" id="p2q4"]
+[ext_resource type="Texture2D" uid="uid://ewfu3khf5f5i" path="res://Assets/Intro/img8.png" id="p3q1"]
+[ext_resource type="Texture2D" uid="uid://r4ej0kwg1g0m" path="res://Assets/Intro/img9.png" id="p3q2"]
+[ext_resource type="Texture2D" uid="uid://vaussucjnr7" path="res://Assets/Intro/img10.png" id="p3q3"]
+[ext_resource type="Texture2D" uid="uid://djpardgyndhwr" path="res://Assets/Intro/img11.png" id="p3q4"]
+[ext_resource type="Texture2D" uid="uid://cjywvjaroeeka" path="res://Assets/Intro/img12.png" id="p3q5"]
+[ext_resource type="Texture2D" uid="uid://6lx6i84hujv8" path="res://Assets/Intro/img13.png" id="p3q6"]
+[ext_resource type="Texture2D" uid="uid://mty2k14d4vhs" path="res://Assets/Intro/img14.png" id="p3q7"]
+
+[node name="Intro" type="Node2D" unique_id=507721833]
+script = ExtResource("1_intro")
+
+[node name="Fundo" type="ColorRect" parent="." unique_id=1378142685]
+offset_left = -1000.0
+offset_top = -1000.0
+offset_right = 2152.0
+offset_bottom = 1648.0
+mouse_filter = 2
+color = Color(0.282, 0.424, 0.282, 1)
+
+[node name="Paginas" type="Node2D" parent="." unique_id=1710869043]
+texture_filter = 2
+scale = Vector2(0.72, 0.72)
+
+[node name="Pagina1" type="Node2D" parent="Paginas" unique_id=1464170546]
+
+[node name="Quadro1" type="Sprite2D" parent="Paginas/Pagina1" unique_id=199935406]
+texture = ExtResource("2_iab25")
+centered = false
+
+[node name="Quadro2" type="Sprite2D" parent="Paginas/Pagina1" unique_id=1891964129]
+texture = ExtResource("p1q2")
+centered = false
+
+[node name="Quadro3" type="Sprite2D" parent="Paginas/Pagina1" unique_id=1753210250]
+texture = ExtResource("p1q3")
+centered = false
+
+[node name="Pagina2" type="Node2D" parent="Paginas" unique_id=60232632]
+
+[node name="Quadro1" type="Sprite2D" parent="Paginas/Pagina2" unique_id=12325715]
+texture = ExtResource("p2q1")
+centered = false
+
+[node name="Quadro2" type="Sprite2D" parent="Paginas/Pagina2" unique_id=881927920]
+texture = ExtResource("p2q2")
+centered = false
+
+[node name="Quadro3" type="Sprite2D" parent="Paginas/Pagina2" unique_id=265331746]
+texture = ExtResource("p2q3")
+centered = false
+
+[node name="Quadro4" type="Sprite2D" parent="Paginas/Pagina2" unique_id=1042396477]
+texture = ExtResource("p2q4")
+centered = false
+
+[node name="Pagina3" type="Node2D" parent="Paginas" unique_id=1083041465]
+
+[node name="Quadro1" type="Sprite2D" parent="Paginas/Pagina3" unique_id=358333735]
+texture = ExtResource("p3q1")
+centered = false
+
+[node name="Quadro2" type="Sprite2D" parent="Paginas/Pagina3" unique_id=1700654971]
+texture = ExtResource("p3q2")
+centered = false
+
+[node name="Quadro3" type="Sprite2D" parent="Paginas/Pagina3" unique_id=1399556743]
+texture = ExtResource("p3q3")
+centered = false
+
+[node name="Quadro4" type="Sprite2D" parent="Paginas/Pagina3" unique_id=1769180756]
+texture = ExtResource("p3q4")
+centered = false
+
+[node name="Quadro5" type="Sprite2D" parent="Paginas/Pagina3" unique_id=373278797]
+texture = ExtResource("p3q5")
+centered = false
+
+[node name="Quadro6" type="Sprite2D" parent="Paginas/Pagina3" unique_id=408585007]
+texture = ExtResource("p3q6")
+centered = false
+
+[node name="Quadro7" type="Sprite2D" parent="Paginas/Pagina3" unique_id=256040820]
+texture = ExtResource("p3q7")
+centered = false
+
+[node name="Aviso" type="Label" parent="." unique_id=1605820631]
+offset_top = 620.0
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 20
+text = "SETA DIREITA ou clique para continuar"
+horizontal_alignment = 1
+vertical_alignment = 1
