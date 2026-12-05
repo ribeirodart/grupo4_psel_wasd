@@ -1,6 +1,8 @@
 extends Enemy
 class_name Boss # Adiciona pra o segundo boss herdar as caracteristicas desse
 
+signal boss_defeated
+
 @export var speed: float = 200.0
 # o hp e max_hp agora vem da classe base
 var movement_direction = 1
@@ -83,14 +85,9 @@ func posicionar_boss() -> void:
 # Metodo herdado da classe base retira personagem e barra de vida da tela
 func die() -> void:
 	stat_bar.queue_free()
-<<<<<<< HEAD
 	super()
-	
 	boss_defeated.emit()
 
-=======
-	super() 
->>>>>>> parent of 09c9871 (feat(game): adicionar sprites ao jogo)
 # Metodo herdado da classe base muda barra de vida baseado no dano recebido
 func take_hit(damage: int) -> void:
 	super(damage)

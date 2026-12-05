@@ -10,6 +10,9 @@ var hp: int
 # determina se o inimigo pode sofrer dano (por exemplo, quando estiver descendo pra tela)
 var can_take_damage: bool
 
+var is_stun_immune: bool
+var is_stunned: bool
+
 func _ready() -> void:
 	hp = max_hp
 	can_take_damage = true
