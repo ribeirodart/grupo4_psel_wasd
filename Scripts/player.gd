@@ -9,8 +9,14 @@ signal player_destroyed
 @export var spawn_invencible_time: float = 2.0
 var is_invencible: bool = false
 
+# fix: tempo extra de espera entre a animacao de morte e o respawn (antes era 1s fixo)
+@export var respawn_delay: float = 0.3
+
 @export var speed: float = 400.0
 var direction: Vector2 = Vector2.ZERO
+
+# fix: distancia minima do centro da nave ate a borda (antes 130, agora meia nave)
+@export var margem_lateral: float = 65.0
 
 @onready var collision_rect: CollisionShape2D = $CollisionShape2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -74,9 +80,10 @@ func _process(delta: float) -> void:
 	var delta_movement = speed * delta * direction.x
 	
 	# se ao aplicar o movimento, a nava sairia do limite da tela, nao faca nada
+	# fix: o limite usa a margem_lateral pra chegar nos invaders dos cantos
 	if (
-		position.x + delta_movement < start_bound + bounding_size_x * transform.get_scale().x ||
-		position.x + delta_movement > end_bound - bounding_size_x * transform.get_scale().x
+		position.x + delta_movement < start_bound + margem_lateral ||
+		position.x + delta_movement > end_bound - margem_lateral
 	):
 		return
 	
@@ -90,10 +97,12 @@ func on_player_destroyed():
 	is_dead = true
 	speed = 0
 	animation_player.play("destroy")
+	# som da nave sendo atingida
+	AudioManager.play_player_hit_audio()
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "destroy":
-		await get_tree().create_timer(1).timeout
+		await get_tree().create_timer(respawn_delay).timeout
 		player_destroyed.emit()
 		queue_free()
 

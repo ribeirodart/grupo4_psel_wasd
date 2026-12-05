@@ -19,6 +19,8 @@ func _ready() -> void:
 # Toca a animacao de destruir quando hp <= 0 e ativa o metodo seguinte
 func die () -> void:
 	animation_player.play("destroy")
+	# som do alien morrendo
+	AudioManager.play_invader_death_audio()
 	
 # remover o alien do jogo depois de tocar a animacao de destruir
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cwth25a2x1sj7"]
+
+[ext_resource type="PackedScene" uid="uid://d02b18c54gtf7" path="res://Scenes/start_screen.tscn" id="1_start"]
+[ext_resource type="Script" uid="uid://1ue0ft6ota2t" path="res://Scripts/demo.gd" id="2_demo"]
+
+[node name="StartScreen" unique_id=269963546 instance=ExtResource("1_start")]
+script = ExtResource("2_demo")

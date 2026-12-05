@@ -20,7 +20,12 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="Points" type="Label" parent="MarginContainer" unique_id=873287873]
+[node name="PointsMargin" type="MarginContainer" parent="MarginContainer" unique_id=1958307412]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="Points" type="Label" parent="MarginContainer/PointsMargin" unique_id=873287873]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
@@ -31,11 +36,15 @@ text = "PONTOS: 0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1730377336]
-unique_name_in_owner = true
+[node name="LivesMargin" type="MarginContainer" parent="MarginContainer" unique_id=1604417352]
 layout_mode = 2
 size_flags_horizontal = 8
-size_flags_vertical = 0
+size_flags_vertical = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/LivesMargin" unique_id=1730377336]
+unique_name_in_owner = true
+layout_mode = 2
 
 [node name="GameOverContainer" type="CenterContainer" parent="MarginContainer" unique_id=892783510]
 unique_name_in_owner = true

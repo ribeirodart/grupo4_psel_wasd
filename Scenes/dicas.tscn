@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" uid="uid://ch103gi2tob72" path="res://Assets/font/andina.ttf" id="1_font"]
+
+[node name="Dicas" type="CanvasLayer"]
+
+[node name="Mover" type="Label" parent="."]
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -258.0
+offset_right = 540.0
+offset_bottom = -178.0
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 28
+text = "SETAS ESQUERDA E DIREITA
+para mover"
+horizontal_alignment = 1
+
+[node name="Atirar" type="Label" parent="."]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -540.0
+offset_top = -258.0
+offset_right = -40.0
+offset_bottom = -178.0
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 28
+text = "ESPAÇO
+para atirar"
+horizontal_alignment = 1
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="queue_free"]

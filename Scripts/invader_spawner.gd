@@ -7,8 +7,9 @@ signal game_won
 signal game_lost
 
 # informacoes do spawner
-const ROWS: int = 1
-const COLUMNS: int = 1
+# fix: restaurada a grade completa 5x11 (estava 1x1 pro recorte de teste)
+const ROWS: int = 5
+const COLUMNS: int = 11
 const HORIZONTAL_SPACING: int = 32
 const VERTICAL_SPACING: int = 32
 const INVADER_HEIGHT: int = 24
@@ -34,6 +35,10 @@ func _ready() -> void:
 	movement_timer.timeout.connect(move_invaders)
 	shot_timer.timeout.connect(on_invader_shot)
 	
+	# fix: reinicio depois de game over no boss nao spawna os invaders de novo
+	if GameState.reiniciar_no_boss:
+		pular_para_boss()
+		return
 	
 	var invader_1_res = preload("res://Resources/invader_1.tres")
 	var invader_2_res = preload("res://Resources/invader_2.tres")
@@ -62,6 +67,15 @@ func _ready() -> void:
 			
 			spawn_invader(invader_config, spawn_position)
 			
+
+# fix: marca a grade como vencida e avisa o boss pra entrar
+func pular_para_boss() -> void:
+	invader_destroyed_count = invader_total_count
+	movement_direction = 0
+	movement_timer.stop()
+	shot_timer.stop()
+	# adiado pra dar tempo do boss e do ufo spawner conectarem no sinal
+	game_won.emit.call_deferred()
 
 # funcao pra spawnar um invader
 func spawn_invader(invader_config, spawn_position: Vector2) -> void: 
@@ -96,6 +110,8 @@ func on_invader_shot():
 	invader_shot.global_position = random_child_position
 	
 	get_tree().root.add_child(invader_shot)
+	# som do tiro inimigo
+	AudioManager.play_enemy_laser_audio()
 
 func on_invader_destroyed(points: int):
 	invader_destroyed.emit(points)

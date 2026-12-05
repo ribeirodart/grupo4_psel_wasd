@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://q28i0gpqjemm"]
 
 [ext_resource type="Script" uid="uid://cwxyselk1nm4e" path="res://Scripts/bomb.gd" id="1_kdyat"]
-[ext_resource type="Texture2D" uid="uid://cufpp4xisdu6m" path="res://Assets/Weapons/bomba.png" id="2_kdyat"]
+[ext_resource type="Texture2D" uid="uid://dqyn6gkxj6slf" path="res://Assets/Weapons/Rocket.png" id="2_kdyat"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nlv1t"]
 radius = 20.0
@@ -16,6 +16,7 @@ script = ExtResource("1_kdyat")
 hover_time = 0.3
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=105766243]
+modulate = Color(0.7294118, 0, 0.13725491, 1)
 scale = Vector2(4, 4)
 texture = ExtResource("2_kdyat")
 

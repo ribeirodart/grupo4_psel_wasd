@@ -1,20 +1,20 @@
 [gd_scene format=3 uid="uid://crkfbg73o5gwg"]
 
-[ext_resource type="Texture2D" uid="uid://ktxig0mn02i3" path="res://icon.svg" id="1_0154r"]
 [ext_resource type="Script" uid="uid://c8ii0e31arn60" path="res://Scripts/boss.gd" id="1_wwfse"]
+[ext_resource type="Texture2D" uid="uid://bq0gp3a6afaom" path="res://Assets/Boss/boss1.png" id="2_wwfse"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0154r"]
 size = Vector2(133.59998, 140)
 
 [node name="Boss" type="Area2D" unique_id=871421683]
-scale = Vector2(5, 1.5)
+scale = Vector2(1.5, 1.5)
 collision_layer = 132
 collision_mask = 34
 script = ExtResource("1_wwfse")
 max_hp = 100
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1417771970]
-texture = ExtResource("1_0154r")
+texture = ExtResource("2_wwfse")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1714948068]
 position = Vector2(0.2000063, -4.666671)
@@ -54,7 +54,7 @@ scale = Vector2(0.20000005, 0.6666667)
 
 [node name="BeamTimer" type="Timer" parent="." unique_id=54991232]
 unique_name_in_owner = true
-wait_time = 4.0
+wait_time = 3.5
 autostart = true
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]

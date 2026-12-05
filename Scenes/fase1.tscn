@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://btbqje7r1ro1l"]
 
+[ext_resource type="Texture2D" uid="uid://cxxu081f4qvam" path="res://Assets/Backgrounds/fase1_background.png" id="1_0kjss"]
 [ext_resource type="PackedScene" uid="uid://cv7b8ebbp10qx" path="res://Scenes/player.tscn" id="1_tfd7o"]
 [ext_resource type="PackedScene" uid="uid://c5hrjgh7vdwy4" path="res://Scenes/bullet_catcher.tscn" id="2_p54ds"]
 [ext_resource type="PackedScene" uid="uid://4dxfnddxvppy" path="res://Scenes/invader_spawner.tscn" id="3_2qyd1"]
@@ -14,12 +15,17 @@
 [ext_resource type="PackedScene" uid="uid://cebm3hmrnw8mj" path="res://Scenes/ui.tscn" id="12_hw0j0"]
 [ext_resource type="PackedScene" uid="uid://b3eg403qloh6s" path="res://Scenes/stat_bar.tscn" id="13_p54ds"]
 [ext_resource type="PackedScene" uid="uid://crkfbg73o5gwg" path="res://Scenes/boss.tscn" id="14_2qyd1"]
+[ext_resource type="PackedScene" path="res://Scenes/dicas.tscn" id="15_dicas"]
 
 [node name="main" type="Node" unique_id=1865341963]
 
+[node name="Background" type="Sprite2D" parent="." unique_id=1917045251]
+scale = Vector2(0.57, 0.57)
+texture = ExtResource("1_0kjss")
+
 [node name="Player" parent="." unique_id=1476773010 instance=ExtResource("1_tfd7o")]
 unique_name_in_owner = true
-position = Vector2(0, 302)
+position = Vector2(0, 272.00003)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=244562660]
 
@@ -67,16 +73,21 @@ script = ExtResource("11_808pj")
 
 [node name="UI" parent="." unique_id=312020564 instance=ExtResource("12_hw0j0")]
 
+[node name="Boss" parent="." unique_id=871421683 instance=ExtResource("14_2qyd1")]
+unique_name_in_owner = true
+position = Vector2(0, -700)
+velocidade_durante_raio = 150.0
+tempo_aviso_raio = 0.35
+max_hp = 300
+
 [node name="StatBar" parent="." unique_id=1876265864 instance=ExtResource("13_p54ds")]
 unique_name_in_owner = true
 offset_left = -569.0
-offset_top = -299.0
+offset_top = -308.0
 offset_right = -569.0
-offset_bottom = -299.0
+offset_bottom = -308.0
 
-[node name="Boss" parent="." unique_id=871421683 instance=ExtResource("14_2qyd1")]
-position = Vector2(0, -469)
-max_hp = 300
+[node name="Dicas" parent="." instance=ExtResource("15_dicas")]
 
 [connection signal="area_entered" from="Walls/RightWall" to="InvaderSpawner" method="_on_right_wall_area_entered"]
 [connection signal="area_entered" from="Walls/LeftWall" to="InvaderSpawner" method="_on_left_wall_area_entered"]
