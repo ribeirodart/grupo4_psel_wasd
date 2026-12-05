@@ -103,6 +103,8 @@ func _on_shooting_timer_timeout() -> void:
 		# sobreescrever escala do laser
 		laser.scale = Vector2(0.5, 0.5)
 		add_child(laser)
+		# som do tiro do boss, o mesmo dos invaders
+		AudioManager.play_enemy_laser_audio()
 
 func posicionar_boss() -> void:
 	# novo: arena restaurada na entrada do boss (adiado por causa da fisica)
@@ -140,6 +142,9 @@ func iniciar_luta() -> void:
 # Novamente: on_area_entered se torna da classe base
 # Metodo herdado da classe base muda barra de vida baseado no dano recebido
 func take_hit(damage: int) -> void:
+	# som do boss tomando dano, so quando o tiro vale
+	if can_take_damage and hp > 0:
+		AudioManager.play_boss_hit_audio()
 	super(damage)
 	stat_bar.update_bar(hp,float(max_hp))
 	print("BOSS HP: ", str(hp))
@@ -172,6 +177,8 @@ func _on_beam_timer_timeout() -> void: #aura
 		raio_atual = beam
 		beam.tree_exited.connect(_on_beam_ended)
 		get_tree().root.get_node("main").add_child(beam)
+		# som do choque do boss
+		AudioManager.play_boss_choque_audio()
 
 # fix: volta pra velocidade normal quando o raio sai da cena
 func _on_beam_ended() -> void:

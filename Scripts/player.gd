@@ -97,6 +97,8 @@ func on_player_destroyed():
 	is_dead = true
 	speed = 0
 	animation_player.play("destroy")
+	# som da nave sendo atingida
+	AudioManager.play_player_hit_audio()
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "destroy":

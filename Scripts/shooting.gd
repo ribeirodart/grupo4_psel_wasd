@@ -20,6 +20,8 @@ func _input(_event: InputEvent) -> void:
 		laser.global_position = get_parent().global_position - Vector2(0, 20)
 		# adicionar o laser a arvore do jogo
 		get_tree().root.get_node("main").add_child(laser)
+		# som do tiro da nave
+		AudioManager.play_player_laser_audio()
 		laser.tree_exited.connect(on_laser_destroyed)
 
 

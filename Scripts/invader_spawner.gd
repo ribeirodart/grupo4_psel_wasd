@@ -110,6 +110,8 @@ func on_invader_shot():
 	invader_shot.global_position = random_child_position
 	
 	get_tree().root.add_child(invader_shot)
+	# som do tiro inimigo
+	AudioManager.play_enemy_laser_audio()
 
 func on_invader_destroyed(points: int):
 	invader_destroyed.emit(points)

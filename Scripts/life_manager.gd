@@ -19,6 +19,9 @@ func _ready() -> void:
 func on_player_destroyed():
 	lives -= 1
 	life_lost.emit(lives)
+	# som de quando acaba a ultima vida
+	if lives == 0:
+		AudioManager.play_player_death_audio()
 	if lives != 0:
 		player = player_scene.instantiate() as Player
 		# posicionar o jogador na posicao inicial dele
