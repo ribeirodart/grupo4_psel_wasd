@@ -15,7 +15,7 @@ func _input(_event: InputEvent) -> void:
 		# instanciar o laser
 		var laser = laser_scene.instantiate() as Laser
 		# adiciona laser da arma do choque
-		laser.is_shock = GameState.has_shock_chip
+		#laser.is_shock = GameState.has_shock_chip
 		# setar a posicao inicial do laser
 		laser.global_position = get_parent().global_position - Vector2(0, 20)
 		# adicionar o laser a arvore do jogo

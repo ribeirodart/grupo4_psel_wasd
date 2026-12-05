@@ -6,7 +6,6 @@ var life_texture = preload("res://Assets/Player/Player.png")
 
 @onready var points_counter = %PointsCounter
 @onready var life_manager: LifeManager = %LifeManager
-@onready var boss: Enemy = %Boss
 @onready var invader_spawner: InvaderSpawner = %InvaderSpawner
 
 @onready var game_over_label: Label = %GameOverLabel
@@ -19,9 +18,7 @@ func _ready() -> void:
 	points_label.text = "PONTOS: 0"
 	points_counter.on_points_increased.connect(points_increased)
 	invader_spawner.game_lost.connect(on_game_lost)
-	# TODO: implementar boss_defeated_player
-	#boss.game_lost.connect(on_game_lost)
-	boss.boss_defeated.connect(on_game_won)
+	invader_spawner.game_won.connect(on_game_won)
 	game_over_button.pressed.connect(on_restart_button_pressed)
 	life_manager.life_lost.connect(on_life_lost)
 	

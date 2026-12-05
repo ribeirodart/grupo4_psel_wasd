@@ -1,9 +1,6 @@
 extends Enemy
 class_name Boss # Adiciona pra o segundo boss herdar as caracteristicas desse
 
-signal boss_defeated
-signal lost_to_boss
-
 @export var speed: float = 200.0
 # o hp e max_hp agora vem da classe base
 var movement_direction = 1
@@ -37,7 +34,6 @@ const TEMPO_ENTRADA: float = 3.0
 
 func _ready() -> void:
 	super()
-	stat_bar.visible = false
 	print("BOSS HP: ", str(hp))
 	pode_atirar = false
 	pode_mover = false
@@ -81,18 +77,20 @@ func posicionar_boss() -> void:
 	shooting_timer.start()
 	can_take_damage = true
 	
-	stat_bar.visible = true
-	
 
 # Novamente: on_area_entered se torna da classe base
 # No boss, o override gira em torno da barra de vida
 # Metodo herdado da classe base retira personagem e barra de vida da tela
 func die() -> void:
 	stat_bar.queue_free()
+<<<<<<< HEAD
 	super()
 	
 	boss_defeated.emit()
 
+=======
+	super() 
+>>>>>>> parent of 09c9871 (feat(game): adicionar sprites ao jogo)
 # Metodo herdado da classe base muda barra de vida baseado no dano recebido
 func take_hit(damage: int) -> void:
 	super(damage)

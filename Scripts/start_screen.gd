@@ -26,7 +26,7 @@ func _ready() -> void:
 
 # executada quando o botao de jogar eh pressionado
 func load_game() -> void:
-	get_tree().change_scene_to_file("res://Scenes/fase1.tscn")
+	get_tree().change_scene_to_file("res://Scenes/main.tscn")
 
 # executada quando o timer termina
 func show_next_control() -> void:
